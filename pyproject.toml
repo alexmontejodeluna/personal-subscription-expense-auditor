@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-subscription-expense-auditor"
+version = "0.1.0"
+description = "100% local privacy-first Spanish/EU bank CSV expense auditor catching zombie subscriptions, silent price hikes, duplicate charges, and micro-expenses."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Alejandro Montejo de Luna"},
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "pydantic>=2.6.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
